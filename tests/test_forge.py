@@ -93,6 +93,38 @@ class TestGenerate(unittest.TestCase):
             self.assertNotIn("sorry", lines)
 
 
+class TestRobustness(unittest.TestCase):
+    def test_strip_proofs_handles_term_proofs_and_lemmas(self):
+        src = "lemma h (x : Nat) : x = x :=\n  rfl\n\ntheorem t : 1 = 1 := by\n  simp\n  omega\n"
+        out = generate.strip_proofs(src)
+        self.assertEqual(out.count(":= by\n  sorry"), 2)
+        self.assertNotIn("rfl", out)
+        self.assertNotIn("omega", out)
+
+    def test_ask_json_retries_in_same_conversation_keeping_reasoning(self):
+        replies = iter(["", "here: {\"a\": 1}"])
+        bodies = []
+
+        def tr(body):
+            bodies.append(json.loads(json.dumps(body)))
+            return {"choices": [{"message": {"content": next(replies), "reasoning_details": [{"t": len(bodies)}]}}],
+                    "usage": {"prompt_tokens": 3, "completion_tokens": 4, "cost": 0.5,
+                              "completion_tokens_details": {"reasoning_tokens": 2}}}
+        before = llm.usage_snapshot()
+        conv = llm.OpenRouter(transport=tr).conversation("sys")
+        self.assertEqual(llm.ask_json(conv, "go"), {"a": 1})
+        self.assertEqual(len(bodies), 2)
+        asst = [m for m in bodies[1]["messages"] if m["role"] == "assistant"]
+        self.assertEqual(asst[0]["reasoning_details"], [{"t": 1}])
+        after = llm.usage_snapshot()
+        self.assertEqual(after["calls"] - before["calls"], 2)
+        self.assertAlmostEqual(after["cost_usd"] - before["cost_usd"], 1.0)
+        self.assertEqual(after["reasoning_tokens"] - before["reasoning_tokens"], 4)
+
+    def test_default_max_tokens_leaves_room_after_reasoning(self):
+        self.assertGreaterEqual(llm.OpenRouter().max_tokens, 32768)
+
+
 class TestVerdicts(unittest.TestCase):
     def test_lean_verdict(self):
         self.assertEqual(verdicts.lean_verdict({"build_ok": False}), "FAILED")

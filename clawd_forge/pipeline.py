@@ -86,7 +86,8 @@ def run(project: Path, do_prove: bool = True, bytecode: bool = False, oracle: bo
         overall = "PASSED (tested, nothing proved)"
     report = {"project": man.get("name"), "target": man["target"], "template": man.get("template"),
               "generator": man.get("generator"), "llm": {"openrouter_key_present": llm_mod.key_present(),
-                                                         "model": llm_mod.model_name()},
+                                                         "model": llm_mod.model_name(),
+                                                         "usage_this_process": llm_mod.usage_snapshot()},
               "overall": overall, "stages": st, "pins": man.get("pins"), "seconds": round(time.time() - t0, 1)}
     (project / "forge-report.json").write_text(json.dumps(report, indent=2) + "\n")
     (project / "FORGE-REPORT.md").write_text(render_md(report))
@@ -119,6 +120,10 @@ def render_md(r: dict) -> str:
         elif name == "litesvm":
             d = f"{s.get('litesvm_ok_lines')} LiteSVM checks ok"
         lines.append(f"| {name} | {s.get('verdict')} | {str(d).replace('|', '/')[:200]} |")
+    u = r["llm"].get("usage_this_process") or {}
+    if u.get("calls"):
+        lines += ["", f"LLM usage (this process): {u['calls']} calls, {u['prompt_tokens']} prompt + {u['completion_tokens']} "
+                  f"completion tokens ({u['reasoning_tokens']} reasoning), ${u['cost_usd']:.4f}"]
     lines += ["", "Tests are evidence, not proof. PROVED means the Lean kernel checked it with only propext, "
               "Classical.choice and Quot.sound.", ""]
     return "\n".join(lines)

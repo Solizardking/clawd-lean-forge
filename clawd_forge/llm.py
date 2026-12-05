@@ -23,6 +23,21 @@ def model_name() -> str:
     return os.environ.get("OPENROUTER_MODEL") or DEFAULT_MODEL
 
 
+TALLY: dict = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "reasoning_tokens": 0, "cost_usd": 0.0}
+
+
+def _tally(usage: dict) -> None:
+    TALLY["calls"] += 1
+    TALLY["prompt_tokens"] += int(usage.get("prompt_tokens") or 0)
+    TALLY["completion_tokens"] += int(usage.get("completion_tokens") or 0)
+    TALLY["reasoning_tokens"] += int((usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0)
+    TALLY["cost_usd"] = round(TALLY["cost_usd"] + float(usage.get("cost") or 0), 8)
+
+
+def usage_snapshot() -> dict:
+    return dict(TALLY)
+
+
 class Conversation:
     """One multi-turn exchange. Assistant turns are stored with their `reasoning_details` exactly as returned,
     and sent back unchanged on the next turn, as OpenRouter's reasoning docs require."""
@@ -43,8 +58,20 @@ class Conversation:
         return turn["content"]
 
 
+def ask_json(conv: "Conversation", prompt: str, retries: int = 2) -> dict:
+    """Ask for one JSON object. Reasoning models can spend the whole budget thinking and answer with nothing, or
+    wrap the JSON in prose: ask again in the same conversation (reasoning_details are sent back each time)."""
+    reply = conv.ask(prompt)
+    for _ in range(retries + 1):
+        try:
+            return extract_json(reply)
+        except ValueError:
+            reply = conv.ask("Your reply had no parsable JSON object. Reply now with the JSON object only, no prose.")
+    raise RuntimeError("model did not return a JSON object")
+
+
 class OpenRouter:
-    def __init__(self, model: str | None = None, effort: str | None = "medium", max_tokens: int = 8192,
+    def __init__(self, model: str | None = None, effort: str | None = "medium", max_tokens: int = 32768,
                  timeout: float = 300, transport=None):
         self.model = model or model_name()
         self.effort, self.max_tokens, self.timeout = effort, max_tokens, timeout
@@ -77,6 +104,7 @@ class OpenRouter:
                     data = json.load(r)
             except urllib.error.HTTPError as e:  # the body never contains the key
                 raise RuntimeError(f"OpenRouter HTTP {e.code}: {e.read()[:300]!r}") from None
+        _tally(data.get("usage") or {})
         return data["choices"][0]["message"], data.get("usage", {})
 
     def conversation(self, system: str | None = None) -> Conversation:

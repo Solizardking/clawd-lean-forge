@@ -44,11 +44,14 @@ def render_vectors_lsc(vs) -> str:
 
 
 def strip_proofs(theorems: str) -> str:
-    """Keep every theorem statement, replace every proof with `sorry` (the spec, before proving)."""
+    """Keep every theorem/lemma statement, replace every proof (tactic block or term) with `sorry`."""
     out = []
-    for b in re.split(r"(?m)^(?=theorem )", theorems):
-        if b.startswith("theorem ") and ":= by" in b:
-            b = b[: b.index(":= by")] + SORRY_BODY + "\n"
+    for b in re.split(r"(?m)^(?=(?:theorem|lemma) )", theorems):
+        if re.match(r"(?:theorem|lemma) ", b) and ":=" in b:
+            tail = b[b.index(":="):]
+            after = re.search(r"\n(?=\S)", tail)  # the next top-level line ends this declaration
+            rest = tail[after.start():] if after else "\n"
+            b = b[: b.index(":=")].rstrip() + " " + SORRY_BODY.rstrip("\n") + "\n\n" + rest.lstrip("\n")
         out.append(b)
     return "".join(out)
 
@@ -72,7 +75,8 @@ GEN_SYSTEM_RUST = (
     '{"logic_rs": str, "theorems_lean": str}. logic_rs replaces program/src/logic.rs and must keep its public API '
     "(State, VaultError, deposit, withdraw, VECTORS containing the literal line {{vectors_rust}}, key, run, tests). "
     "theorems_lean: Lean 4 theorems (core Lean only, no Mathlib) about the definitions in the given Spec.lean, "
-    "each with a proof. Never use sorry, admit, native_decide or axioms. Devnet only; no keys.")
+    "statements only: end each with `:= by sorry` (helper lemmas too); our prover fills the proofs and Lean checks them. "
+    "Never use admit, native_decide or axioms. Devnet only; no keys.")
 
 
 def gen_rust_vault(out: Path, name: str, prompt: str, with_proofs: bool, llm=None) -> dict:
@@ -83,10 +87,9 @@ def gen_rust_vault(out: Path, name: str, prompt: str, with_proofs: bool, llm=Non
     if llm is not None:
         generator = f"openrouter:{llm.model}"
         conv = llm.conversation(GEN_SYSTEM_RUST)
-        reply = conv.ask(f"Task: {prompt}\n\nSpec.lean (definitions fixed):\n```lean\n{(t / 'spec/Spec.lean').read_text()}\n```\n"
+        data = llm_mod.ask_json(conv, f"Task: {prompt}\n\nSpec.lean (definitions fixed):\n```lean\n{(t / 'spec/Spec.lean').read_text()}\n```\n"
                          f"Template theorems:\n```lean\n{theorems}\n```\nTemplate logic.rs:\n```rust\n"
                          f"{(t / 'program/src/logic.rs').read_text()}\n```")
-        data = llm_mod.extract_json(reply)
         theorems = data.get("theorems_lean") or theorems
         logic_rs = data.get("logic_rs")
         (out / ".forge").mkdir(parents=True, exist_ok=True)

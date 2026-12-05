@@ -1,0 +1,6 @@
+[lean-prover] Spec.lean: 1 hole(s); model=openrouter:qwen/qwen4-35b-a3b (reasoning on)
+  deposit_then_withdraw    line 81   open                        120 calls 359.3s  
+MODEL openrouter:qwen/qwen4-35b-a3b (reasoning on)
+HOLES [{"theorem": "deposit_then_withdraw", "solved": false, "source": null}]
+VERIFY {"verified": false, "verdict": "not verified", "theorems": 19, "source_holes": 1, "axioms": {"propext": 8, "Classical.choice": 7, "Quot.sound": 7, "sorryAx": 1}}
+USAGE {"calls": 7, "prompt_tokens": 45488, "completion_tokens": 74749, "reasoning_tokens": 74525, "cost_usd": 0.0291136}

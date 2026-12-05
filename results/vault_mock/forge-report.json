@@ -1,0 +1,157 @@
+{
+  "project": "vault",
+  "target": "rust",
+  "template": "vault",
+  "generator": "mock",
+  "llm": {
+    "openrouter_key_present": false,
+    "model": "qwen/qwen4-35b-a3b"
+  },
+  "overall": "SORRY",
+  "stages": {
+    "lean_spec": {
+      "before": {
+        "verified": false,
+        "build_ok": true,
+        "source_holes": 8,
+        "theorems": 16,
+        "verdict": "not verified"
+      },
+      "prover": {
+        "model": "none",
+        "holes": [
+          {
+            "theorem": "deposit_adds",
+            "solved": true,
+            "source": "automation",
+            "proof": "grind [deposit]"
+          },
+          {
+            "theorem": "deposit_preserves_inv",
+            "solved": true,
+            "source": "automation",
+            "proof": "grind [deposit, Inv]"
+          },
+          {
+            "theorem": "deposit_keeps_authority",
+            "solved": true,
+            "source": "automation",
+            "proof": "grind [deposit]"
+          },
+          {
+            "theorem": "withdraw_requires_authority",
+            "solved": true,
+            "source": "automation",
+            "proof": "grind [withdraw]"
+          },
+          {
+            "theorem": "withdraw_subtracts",
+            "solved": true,
+            "source": "automation",
+            "proof": "grind [withdraw]"
+          },
+          {
+            "theorem": "withdraw_preserves_inv",
+            "solved": true,
+            "source": "automation",
+            "proof": "grind [withdraw, Inv]"
+          },
+          {
+            "theorem": "withdraw_keeps_authority",
+            "solved": true,
+            "source": "automation",
+            "proof": "grind [withdraw]"
+          },
+          {
+            "theorem": "deposit_then_withdraw",
+            "solved": false,
+            "source": null,
+            "proof": ""
+          }
+        ]
+      },
+      "original_kept_at": "Spec.lean.orig",
+      "after": {
+        "verified": false,
+        "build_ok": true,
+        "source_holes": 1,
+        "sorry_warnings": 1,
+        "theorems": 19,
+        "axioms": {
+          "propext": 8,
+          "Classical.choice": 7,
+          "Quot.sound": 7,
+          "sorryAx": 1
+        },
+        "with_sorry": [
+          "Vault.deposit_then_withdraw"
+        ],
+        "verdict": "not verified",
+        "reasons": [
+          "proof holes remain (1 in source, 1 theorem(s) depend on sorryAx)"
+        ]
+      },
+      "verdict": "SORRY"
+    },
+    "cargo_test": {
+      "verdict": "PASSED",
+      "tests_passed": 3,
+      "seconds": 9.9,
+      "cmd": "cargo test",
+      "log": "   = note: this warning originates in the macro `$crate::custom_heap_default` which comes from the expansion of the macro `solana_program::entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)\n\nwarning: unexpected `cfg` condition value: `custom-panic`\n  --> src/lib.rs:21:1\n   |\n21 | solana_program::entrypoint!(process_instruction);\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `no-entrypoint`\n   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate\n   = help: try referring to `$crate::custom_panic_default` crate for guidance on how handle this unexpected cfg\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n   = note: this warning originates in the macro `$crate::custom_panic_default` which comes from the expansion of the macro `solana_program::entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)\n\nwarning: unexpected `cfg` condition value: `solana`\n  --> src/lib.rs:21:1\n   |\n21 | solana_program::entrypoint!(process_instruction);\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `target_os` are: `aix`, `amdhsa`, `android`, `cuda`, `cygwin`, `dragonfly`, `emscripten`, `espidf`, `freebsd`, `fuchsia`, `haiku`, `helenos`, `hermit`, `horizon`, `hurd`, `illumos`, `ios`, `l4re`, `linux`, `lynxos178`, `macos`, `managarm`, `motor`, `netbsd`, `none`, `nto`, `nuttx`, `openbsd`, `ps3`, `psp`, `psx`, `qnx`, `qurt`, `redox`, and `rtems` and 16 more\n   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate\n   = help: try referring to `$crate::custom_panic_default` crate for guidance on how handle this unexpected cfg\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n   = note: this warning originates in the macro `$crate::custom_panic_default` which comes from the expansion of the macro `solana_program::entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)"
+    },
+    "sbf_build": {
+      "verdict": "PASSED",
+      "seconds": 12.5,
+      "cmd": "cargo-build-sbf",
+      "log": "   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate\n   = help: try referring to `$crate::custom_panic_default` crate for guidance on how handle this unexpected cfg\n   = help: the macro `$crate::custom_panic_default` may come from an old version of the `solana_program_entrypoint` crate, try updating your dependency with `cargo update -p solana_program_entrypoint`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n   = note: this warning originates in the macro `$crate::custom_panic_default` which comes from the expansion of the macro `solana_program::entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)\n\nwarning: `vault` (lib) generated 2 warnings\n    Finished `release` profile [optimized] target(s) in 12.20s",
+      "so": "target/deploy/vault.so",
+      "size": 18896,
+      "sha256": "58ea69015ec1b4a500bdf2e681ac6b8d0ef821452fc915c35c39c732ba1ac6e1"
+    },
+    "lsc_native": {
+      "verdict": "PASSED",
+      "elf": "/workspace/clawd-lean-forge-work/runs/vault/build/forge-native",
+      "size": 12288,
+      "static_no_libc": true,
+      "output": "forge-native: vectors 9/9 ok",
+      "seconds": 0.8,
+      "cmd": "lsc build (Lean -> x86-64 static ELF, own backend)"
+    },
+    "semantics": {
+      "verdict": "PASSED",
+      "instructions": 2027,
+      "inside_solanaOS_lean_semantics": 901,
+      "percent": 44.4,
+      "by_kind": {
+        "lddw": 107,
+        "load": 293,
+        "jmp": 261,
+        "alu": 932,
+        "store": 201,
+        "exit": 35,
+        "ja": 105,
+        "call": 89,
+        "syscall": 4
+      },
+      "outside_model": {
+        "load": 293,
+        "jmp": 261,
+        "alu(other: 32-bit/shift/bitwise/neg)": 173,
+        "store": 201,
+        "ja": 105,
+        "call": 89,
+        "syscall": 4
+      },
+      "note": "coverage report, not a proof: solanaOS-lean models ALU64 + mov64 + lddw + exit today"
+    }
+  },
+  "pins": {
+    "lean-prover": "0ef3d4383385c59b03be3a2121befefcd0317add",
+    "lean-solana-client": "b644f1f1fb18c974fe930e42e32930dc6d0c2193",
+    "solana-os-lean-programs": "5bbee1e5513b19724cb98a4a25c4a5cb9fdeca6a",
+    "solanaOS-lean": "6e18963a01351f692f6eeadcaa4b8e415b7e5b4d",
+    "aristotle-agent": "d371c06cd8f5d9962fc4c845d58abb388b77c6cb"
+  },
+  "seconds": 51.3
+}
