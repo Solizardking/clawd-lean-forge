@@ -1,0 +1,15 @@
+clawd-lean-forge
+Copyright 2026 Solizardking
+
+This kit does not copy upstream code. It pins these repositories as git submodules under vendor/ and calls them;
+each keeps its own license (see vendor/<repo>/LICENSE where present):
+
+  lean-prover              https://github.com/Solizardking/lean-prover               (MIT)
+  lean-solana-client       https://github.com/Solizardking/lean-solana-client        (MIT; its sos/ is a port of
+                           MidTermDev/lean-solana-kit v0.1.0, and lean-svm by aeyakovenko)
+  solana-os-lean-programs  https://github.com/Solizardking/solana-os-lean-programs   (Apache-2.0)
+  solanaOS-lean            https://github.com/Solizardking/solanaOS-lean             (Apache-2.0)
+  bunker-mode              https://github.com/Solizardking/bunker-mode               (Apache-2.0)
+  aristotle-agent, clef-programs, leanclient, harmonic-grant (Solizardking; no LICENSE file at the pinned commits; used as pinned deps only)
+
+The template vault program uses solana-program (Apache-2.0). The web page uses the Dynamic SDK and @tanstack/react-query.

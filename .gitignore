@@ -1,0 +1,20 @@
+# build output
+target/
+.lake/
+build/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+# forge outputs
+forge-runs/
+runs/
+.forge/
+# never commit keys or env
+*-keypair.json
+id.json
+*.keypair
+.env
+.env.*
+!.env.example
+house.json

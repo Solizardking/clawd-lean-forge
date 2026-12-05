@@ -1,0 +1,91 @@
+{
+  "name": "bunker-R2_R5",
+  "bundle": "bunker-R2_R5.tar.gz",
+  "bundle_sha256": "1a3766752c684cc5a99f4d12cf35d6a738d87bbbab1c276e26247a34c1b6420a",
+  "files": [
+    {
+      "path": "bunker-mode/ARISTOTLE.md",
+      "sha256": "9a8ba282d46994ec71e0ebe46e8ee1352ee7eeaf052894c6125caffa0172593a"
+    },
+    {
+      "path": "bunker-mode/Cargo.lock",
+      "sha256": "bf3fdbb6ea5baff71b7c9013a3d08e675cbf10545dcaa5b4e2e6f6718bfa7bd0"
+    },
+    {
+      "path": "bunker-mode/Cargo.toml",
+      "sha256": "35c9052f8e3e5a47667a611601658ba6ab9a36ab0a7b0685e080d42aa3e599ed"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-core/Cargo.toml",
+      "sha256": "34d0ce2bf83b486a21cfadf3e380812c4050947567ddc1236e12e0e09d38ea41"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-core/src/lib.rs",
+      "sha256": "5f3e302b73581103a4583ce6adf0bddacedd246ab31230bf9515fc43b28f0698"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-core/src/onchain.rs",
+      "sha256": "8764f4c0801516d4a150d72711535f4295cba07702e5b461fc043d4f7e1a8d7b"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-core/tests/vault.rs",
+      "sha256": "045d87196b618d291790fad4beb7dda4e65aa3c9ccb177990c347ff91f572c63"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-pqc/Cargo.toml",
+      "sha256": "75a6d932f44c9adeb0133e60c7f51be72e1bb1b301859735de14f6472cf29c4e"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-pqc/src/lib.rs",
+      "sha256": "91b297b7a15833c49c76dafb952e08710c6b12381fef96e34737147753ce7cf2"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-pqc/src/signer.rs",
+      "sha256": "0a60a3410a9e6246cd4c0b35472bcce344e3064b3197d5423ddb82f5d9e6c275"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-wire/Cargo.toml",
+      "sha256": "b442ad2a9f42b9ad3bd6fb1074ab0b834fcd8a37325e4ccff760d8dbe3e9a953"
+    },
+    {
+      "path": "bunker-mode/crates/bunker-wire/src/lib.rs",
+      "sha256": "51e3e1be675b61ae919f467ec01ccb088f8ac4f01f06d07b5517b2ecef876d00"
+    },
+    {
+      "path": "bunker-mode/programs/bunker-vault/Cargo.toml",
+      "sha256": "9d10813288c788c8b0175f62db4a48ec31e43265c99aba87769ba7e0fa5d5798"
+    },
+    {
+      "path": "bunker-mode/programs/bunker-vault/src/lib.rs",
+      "sha256": "8033eed968a1fcfda0acc55057f352b86b537c3d5f7d785397e10cca56cd362b"
+    },
+    {
+      "path": "bunker-mode/programs/bunker-vault/src/processor.rs",
+      "sha256": "99b369ab4e0db055b0d993cb10b6f6038922ee888e100a0109f40b9709e4d489"
+    },
+    {
+      "path": "bunker-mode/programs/bunker-vault/tests/litesvm.rs",
+      "sha256": "ce8bbfa1d18514d8d0fbbdb0111efd9f2f901d4f37a19f2c9bb1c721d86b53ef"
+    },
+    {
+      "path": "lean-model/Bunker.lean",
+      "sha256": "91fa35d7fdee267b4c112bf9983943eb0cd8cce36e264af9196cfc67a407aa3b"
+    },
+    {
+      "path": "lean-model/BunkerR1.lean",
+      "sha256": "86056031a80a5a6ea3477b97a3a4d1ffeb2f030bfb68f90d893c66404fcd2874"
+    },
+    {
+      "path": "lean-model/lakefile.toml",
+      "sha256": "8f6aa9ab55efebda07f1c44569561630c7ac8b9e99e1e8575e3969cf7c172bdf"
+    },
+    {
+      "path": "lean-model/lean-toolchain",
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    }
+  ],
+  "file_count": 20,
+  "proposed_cap_credits": 250,
+  "cancel_at_cap": true,
+  "status": "PREPARED, NOT SUBMITTED: needs the dev's explicit OK on the cap and a per-project OK in aristotle-agent before anything is uploaded to Harmonic"
+}

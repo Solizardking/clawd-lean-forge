@@ -1,0 +1,6 @@
+name = "bunker_model"
+defaultTargets = ["Bunker"]
+
+[[lean_lib]]
+name = "Bunker"
+roots = ["Bunker", "BunkerR1"]
