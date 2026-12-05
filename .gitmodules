@@ -1,0 +1,28 @@
+[submodule "vendor/lean-prover"]
+	path = vendor/lean-prover
+	url = https://github.com/Solizardking/lean-prover
+[submodule "vendor/lean-solana-client"]
+	path = vendor/lean-solana-client
+	url = https://github.com/Solizardking/lean-solana-client
+[submodule "vendor/solana-os-lean-programs"]
+	path = vendor/solana-os-lean-programs
+	url = https://github.com/Solizardking/solana-os-lean-programs
+[submodule "vendor/solanaOS-lean"]
+	path = vendor/solanaOS-lean
+	url = https://github.com/Solizardking/solanaOS-lean
+[submodule "vendor/aristotle-agent"]
+	path = vendor/aristotle-agent
+	url = https://github.com/Solizardking/aristotle-agent
+[submodule "vendor/clef-programs"]
+	path = vendor/clef-programs
+	url = https://github.com/Solizardking/clef-programs
+[submodule "vendor/leanclient"]
+	path = vendor/leanclient
+	url = https://github.com/Solizardking/leanclient
+[submodule "vendor/bunker-mode"]
+	path = vendor/bunker-mode
+	url = https://github.com/Solizardking/bunker-mode
+	branch = sync/solanafork-b4567333
+[submodule "vendor/harmonic-grant"]
+	path = vendor/harmonic-grant
+	url = https://github.com/Solizardking/harmonic-grant
